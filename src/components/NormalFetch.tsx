@@ -1,9 +1,18 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 
-export default async function NormalFetch() {
-    const response = await fetch("https://jsonplaceholder.typicode.com/posts");
-    const data = await response.json();
-    console.log(data);
+export default function NormalFetch() {
+  const [data, setData] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function fetchData() {
+      const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+      const jsonData = await response.json();
+      setData(jsonData);
+      console.log(jsonData);
+    }
+    fetchData();
+  }, []);
+
   return (
     <div>{data?.map((post:any)=>(
         <div key={post?.id}>

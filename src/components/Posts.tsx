@@ -8,7 +8,7 @@ export default function Posts() {
     return response.json()
   }
 
-  const {data,isLoading,error}=useQuery({queryKey:['posts'],queryFn:fetchPosts})
+  const {data,isLoading,error}=useQuery({queryKey:['posts'],queryFn:fetchPosts,staleTime:5000})
 
   if(isLoading) return <h2>Loading...</h2>
 
